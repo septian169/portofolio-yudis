@@ -1,0 +1,623 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-clay: var(--clay);
+  --color-cream: var(--cream);
+  --color-leather: var(--leather);
+  --color-leather-deep: var(--leather-deep);
+  --color-leather-line: var(--leather-line);
+  --color-leather-ink: var(--leather-ink);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.25rem;
+  --clay: oklch(0.55 0.1 42);
+  --cream: oklch(0.958 0.026 88);
+  /* Kulit dompet: cokelat tua hangat, dipakai sebagai bingkai kartu identitas. */
+  --leather: oklch(0.42 0.055 48);
+  --leather-deep: oklch(0.31 0.045 44);
+  --leather-line: oklch(0.78 0.05 74);
+  --leather-ink: oklch(0.93 0.02 82);
+  --background: oklch(0.995 0.002 85);
+  --foreground: oklch(0.21 0.008 60);
+  --card: oklch(0.995 0.002 85);
+  --card-foreground: oklch(0.21 0.008 60);
+  --popover: oklch(0.995 0.002 85);
+  --popover-foreground: oklch(0.21 0.008 60);
+  --primary: oklch(0.21 0.008 60);
+  --primary-foreground: oklch(0.995 0.002 85);
+  --secondary: oklch(0.97 0.004 85);
+  --secondary-foreground: oklch(0.21 0.008 60);
+  --muted: oklch(0.97 0.004 85);
+  --muted-foreground: oklch(0.5 0.01 60);
+  --accent: oklch(0.97 0.004 85);
+  --accent-foreground: oklch(0.21 0.008 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.915 0.005 80);
+  --input: oklch(0.915 0.005 80);
+  --ring: oklch(0.55 0.1 42);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --clay: oklch(0.72 0.1 42);
+  --cream: oklch(0.28 0.028 78);
+  --leather: oklch(0.34 0.045 46);
+  --leather-deep: oklch(0.24 0.035 44);
+  --leather-line: oklch(0.62 0.045 70);
+  --leather-ink: oklch(0.92 0.02 82);
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--clay) 22%, transparent);
+  }
+}
+
+/* Underline that draws in from the left on hover. */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Sorotan tipis di belakang nama pada judul hero. */
+@utility name-mark {
+  background-image: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--clay) 20%, transparent) 0 0.26em,
+    transparent 0.26em
+  );
+  background-repeat: no-repeat;
+  padding-inline: 0.06em;
+}
+
+/* Aura lembut di belakang dompet kartu identitas. */
+@utility card-glow {
+  background-image: radial-gradient(
+    62% 58% at 50% 45%,
+    color-mix(in oklab, var(--leather) 32%, transparent) 0%,
+    transparent 72%
+  );
+  filter: blur(22px);
+}
+
+/* Cahaya lembut di belakang hero: cream + satu sentuhan clay. */
+@utility hero-wash {
+  background-image:
+    radial-gradient(
+      58% 62% at 82% 4%,
+      color-mix(in oklab, var(--clay) 14%, transparent) 0%,
+      transparent 64%
+    ),
+    radial-gradient(
+      52% 58% at 6% -6%,
+      color-mix(in oklab, var(--cream) 95%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(to bottom, var(--cream) 0%, transparent 76%);
+}
+
+/* Latar samar cokelat untuk bagian karya. */
+@utility karya-wash {
+  background-image:
+    radial-gradient(
+      72% 58% at 88% -4%,
+      color-mix(in oklab, var(--leather) 13%, transparent) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      60% 52% at 4% 96%,
+      color-mix(in oklab, var(--leather) 10%, transparent) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--cream) 78%, transparent) 0%,
+      color-mix(in oklab, var(--cream) 35%, transparent) 42%,
+      transparent 78%
+    );
+}
+
+/* Latar bagian karya: cream hangat menyatu dengan halaman, lalu makin ke bawah
+   makin memutih lembut. Satu sapuan clay samar di kanan atas menjaga kehangatan
+   section tanpa merebut perhatian dari kartu. */
+@utility karya-dark-wash {
+  background-image:
+    radial-gradient(
+      62% 46% at 88% -2%,
+      color-mix(in oklab, var(--clay) 12%, transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--cream) 92%, transparent) 0%,
+      color-mix(in oklab, var(--cream) 55%, transparent) 46%,
+      color-mix(in oklab, var(--background) 88%, transparent) 82%,
+      var(--background) 100%
+    );
+}
+
+/* --- Folder sertifikat: kipasan lembaran di dalam folder krem --- */
+
+/* Warna gradasi folder (dipakai sebagai `stop-color` pada SVG). Semua nilainya
+   diturunkan dari token tema supaya tetap krem hangat, bukan abu-abu. */
+.folder-stop-back-light {
+  stop-color: color-mix(in oklab, var(--leather-line) 30%, var(--cream) 70%);
+}
+
+.folder-stop-back {
+  stop-color: color-mix(in oklab, var(--leather-line) 48%, var(--cream) 52%);
+}
+
+.folder-stop-front-light {
+  stop-color: color-mix(in oklab, var(--cream) 88%, white 12%);
+}
+
+.folder-stop-front-mid {
+  stop-color: color-mix(in oklab, var(--cream) 96%, var(--leather-line) 4%);
+}
+
+.folder-stop-front-deep {
+  stop-color: color-mix(in oklab, var(--leather-line) 16%, var(--cream) 84%);
+}
+
+/* Sisi luar panel belakang: garis tipis supaya bentuk folder tetap terbaca
+   walaupun warnanya nyaris sama dengan latar. */
+.folder-back-edge {
+  fill: none;
+  stroke: color-mix(in oklab, var(--leather-deep) 20%, transparent);
+  stroke-width: 1.5;
+}
+
+/* Bibir lipatan saku: pantulan terang di atas, bayangan tipis di bawahnya. */
+.folder-front-edge {
+  fill: none;
+  stroke: color-mix(in oklab, white 78%, transparent);
+  stroke-width: 2;
+}
+
+.folder-front-outline {
+  fill: none;
+  stroke: color-mix(in oklab, var(--leather-deep) 13%, transparent);
+  stroke-width: 1.5;
+}
+
+/* Bayangan lembut di bawah folder, supaya terlihat berdiri di atas kertas. */
+@utility cert-folder {
+  filter: drop-shadow(0 24px 40px oklch(0.31 0.045 44 / 0.3));
+}
+
+/* Lembaran sertifikat di dalam kipasan: kertas putih tipis yang dimiringkan
+   sedikit. Transform murni CSS supaya gerakan kursor tidak memicu render React. */
+@utility cert-fan-paper {
+  display: block;
+  transform: rotate(var(--rot, 0deg));
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 0.45s ease;
+  filter: drop-shadow(0 2px 3px oklch(0.31 0.045 44 / 0.22))
+    drop-shadow(0 14px 22px oklch(0.31 0.045 44 / 0.22));
+}
+
+/* Kertasnya sendiri: tepi tipis dan sudut yang sedikit membulat. */
+@utility cert-fan-face {
+  background-color: var(--background);
+  animation: cert-pull-out 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Kursor mendekat: lembaran terangkat, seperti mau ditarik keluar dari folder. */
+.cert-fan-sheet:hover .cert-fan-paper,
+.cert-fan-sheet:focus-visible .cert-fan-paper {
+  transform: translateY(-12px) rotate(calc(var(--rot, 0deg) + 1.1deg));
+  filter: drop-shadow(0 3px 4px oklch(0.31 0.045 44 / 0.22))
+    drop-shadow(0 26px 34px oklch(0.31 0.045 44 / 0.34));
+}
+
+/* Lembaran yang sedang keluar: bayangannya paling dalam supaya terlihat paling
+   dekat dengan pengunjung. */
+.cert-fan-sheet[aria-current="true"] .cert-fan-paper {
+  filter: drop-shadow(0 3px 4px oklch(0.31 0.045 44 / 0.24))
+    drop-shadow(0 20px 28px oklch(0.31 0.045 44 / 0.3));
+}
+
+/* Animasi menarik lembaran keluar: diputar ulang tiap lembaran berganti. */
+@keyframes cert-pull-out {
+  from {
+    opacity: 0;
+    transform: translateY(10%) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-fan-paper {
+    transition: none;
+  }
+
+  .cert-fan-sheet:hover .cert-fan-paper,
+  .cert-fan-sheet:focus-visible .cert-fan-paper {
+    transform: rotate(var(--rot, 0deg));
+  }
+
+  .cert-fan-face {
+    animation: none;
+  }
+}
+
+/* Latar untuk bagian kontak: tenang, dengan satu cahaya clay di kanan atas. */
+@utility kontak-wash {
+  background-image:
+    radial-gradient(
+      56% 46% at 92% 4%,
+      color-mix(in oklab, var(--clay) 10%, transparent) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      50% 40% at 4% 96%,
+      color-mix(in oklab, var(--cream) 88%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--cream) 38%, transparent) 0%,
+      transparent 64%
+    );
+}
+
+/* Latar untuk bagian sertifikasi: netral dan tenang, supaya papan kayu yang
+   berisi kartu jadi satu-satunya fokus. */
+@utility sertifikasi-wash {
+  background-image:
+    radial-gradient(
+      60% 46% at 88% 6%,
+      color-mix(in oklab, var(--leather) 7%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      54% 44% at 6% 94%,
+      color-mix(in oklab, var(--clay) 6%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--cream) 42%, transparent) 0%,
+      transparent 68%
+    );
+}
+
+/* Latar untuk bagian tipografi: sengaja lebih terang dan lapang, karena isinya
+   foto berwarna kuat. Satu cahaya clay tipis di kiri atas menjaga kehangatan. */
+@utility tipografi-wash {
+  background-image:
+    radial-gradient(
+      58% 40% at 8% 2%,
+      color-mix(in oklab, var(--clay) 8%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 38% at 96% 62%,
+      color-mix(in oklab, var(--cream) 78%, transparent) 0%,
+      transparent 74%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--cream) 34%, transparent) 0%,
+      transparent 54%
+    );
+}
+
+/* Jahitan antar bagian: keluar dari ujung latar karya yang sudah memutih,
+   naik pelan ke tone cream yang dipakai awal section pengalaman supaya
+   peralihannya terasa satu tarikan napas tanpa garis patah. */
+@utility seam-wash {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--cream) 26%, transparent) 44%,
+    color-mix(in oklab, var(--cream) 62%, transparent) 100%
+  );
+}
+
+/* Simpul kecil di tengah garis jahitan. */
+@utility seam-knot {
+  background-color: var(--clay);
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--clay) 14%, transparent),
+    0 0 0 8px color-mix(in oklab, var(--clay) 6%, transparent);
+}
+
+/* Latar hangat untuk bagian pengalaman: cream tipis + satu sapuan clay.
+   Mulai dari tone yang sama dengan ujung seam-wash supaya peralihannya mulus. */
+@utility pengalaman-wash {
+  background-image:
+    radial-gradient(
+      64% 54% at 12% 2%,
+      color-mix(in oklab, var(--clay) 9%, transparent) 0%,
+      transparent 66%
+    ),
+    radial-gradient(
+      58% 50% at 92% 88%,
+      color-mix(in oklab, var(--leather) 9%, transparent) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--cream) 62%, transparent) 0%,
+      color-mix(in oklab, var(--cream) 18%, transparent) 26%,
+      transparent 62%
+    );
+}
+
+/* Permukaan kulit dompet: gradasi cokelat + butiran halus. */
+@utility leather-panel {
+  background-color: var(--leather);
+  background-image:
+    radial-gradient(
+      120% 90% at 18% 0%,
+      color-mix(in oklab, var(--leather) 55%, white 45%) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      100% 80% at 100% 100%,
+      color-mix(in oklab, var(--leather-deep) 85%, transparent) 0%,
+      transparent 62%
+    ),
+    repeating-radial-gradient(
+      circle at 30% 40%,
+      color-mix(in oklab, var(--leather-deep) 26%, transparent) 0 1px,
+      transparent 1px 4px
+    );
+  background-blend-mode: normal, normal, soft-light;
+}
+
+/* Jahitan kulit: garis putus-putus tipis di dalam tepi panel. */
+@utility leather-stitch {
+  border: 1px dashed color-mix(in oklab, var(--leather-line) 62%, transparent);
+}
+
+/* Barcode versi terang untuk panel kulit. */
+@utility barcode-leather {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--leather-ink) 0 1px,
+    transparent 1px 3px,
+    var(--leather-ink) 3px 4px,
+    transparent 4px 8px,
+    var(--leather-ink) 8px 10px,
+    transparent 10px 13px,
+    var(--leather-ink) 13px 14px,
+    transparent 14px 18px
+  );
+  opacity: 0.5;
+}
+
+/* Tali lanyard lurus: strap kulit dengan jahitan, menyambung ke atas halaman. */
+@utility lanyard-strap {
+  background-color: var(--leather-deep);
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--leather-line) 55%, transparent) 0 1.5px,
+    transparent 1.5px 7px
+  );
+  box-shadow:
+    inset 1px 0 0 color-mix(in oklab, var(--leather) 70%, black 30%),
+    inset -1px 0 0 color-mix(in oklab, var(--leather) 70%, black 30%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility rise-in {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* --- Bagian Karya: tumpukan kartu --- */
+
+/* Kartu yang sudah tertimbun project berikutnya: sedikit mengecil dan digelapkan
+   lewat lapisan warna (bukan opacity) supaya isinya tidak tembus pandang dan
+   teks antar kartu tidak saling bercampur. */
+.project-card {
+  position: relative;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: inherit;
+  background-color: transparent;
+  transition: background-color 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-card[data-state="buried"] {
+  transform: scale(0.955) translateY(-0.9rem);
+}
+
+.project-card[data-state="buried"]::after {
+  background-color: color-mix(in oklab, var(--cream) 62%, transparent);
+}
+
+/* Panggung tiap project: setinggi layar dikurangi header situs yang ikut
+   sticky (--site-header-h diisi oleh komponen ProjectStack), supaya kartu
+   menempel tepat di bawah navbar, bukan tertutup olehnya. */
+.project-stage {
+  top: var(--site-header-h, 4rem);
+  height: calc(100svh - var(--site-header-h, 4rem));
+}
+
+/* Layar pendek (mis. ponsel landscape): biarkan kartu mengalir biasa supaya
+   isinya tidak terpotong oleh panggung setinggi layar. */
+@media (max-height: 640px) {
+  .project-stage {
+    position: static;
+    height: auto;
+    padding-block: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card::after {
+    transition: none;
+  }
+
+  .project-card[data-state="buried"] {
+    transform: none;
+  }
+}
